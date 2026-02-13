@@ -3,6 +3,8 @@ from dotenv import load_dotenv
 from playwright.sync_api import sync_playwright
 from bs4 import BeautifulSoup
 
+import json
+
 import gspread
 from google.oauth2.service_account import Credentials
 from datetime import datetime
@@ -16,10 +18,8 @@ SCOPES = [
     "https://www.googleapis.com/auth/drive"
 ]
 
-creds = Credentials.from_service_account_file(
-    "service-account.json",
-    scopes=SCOPES
-)
+creds_dict = json.loads(os.environ["GOOGLE_CREDS_JSON"])
+creds = Credentials.from_service_account_info(creds_dict, scopes=SCOPES)
 
 gc = gspread.authorize(creds)
 sheet = gc.open("LMS details").sheet1
