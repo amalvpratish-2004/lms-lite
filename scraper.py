@@ -1,7 +1,8 @@
 import os
 from dotenv import load_dotenv
 from playwright.sync_api import sync_playwright
-from bs4 import BeautifulSoup
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 import json
 
@@ -97,7 +98,7 @@ with sync_playwright() as p:
                     attended,
                     total,
                     status,
-                    datetime.now().strftime("%Y-%m-%d %H:%M")
+                    datetime.now(ZoneInfo("Asia/Kolkata")).strftime("%Y-%m-%d %H:%M")
                 ])
 
             else:
